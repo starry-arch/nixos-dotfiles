@@ -157,7 +157,7 @@
     vscode
     xarchiver
     zenity
-    zed
+    zed-editor
     lutris
     lunar-client
     ffmpeg
@@ -177,6 +177,8 @@
     kitty
     fishPlugins.tide
     emacs
+    gparted
+    ntfs3g
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -198,7 +200,26 @@
       dates = "2d";
       options = "--delete-older-than 7d";
     };
-
+  # Enable OpenGL
+    hardware.graphics.enable = true;
+  
+  # Running Non Nix Executables
+    programs.nix-ld.enable = true;
+    programs.nix-ld.libraries = with pkgs; [
+  stdenv.cc.cc
+  zlib
+  glib
+  
+  # Required X11 & Graphics libraries for winit binaries
+  libx11
+  libxcursor
+  libxrandr
+  libxi
+  libxkbcommon
+ 
+  # OpenGL 
+  libGL  
+];
 
   # Fish Shell and Tide
     users.users.titus.shell = pkgs.fish;
